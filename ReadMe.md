@@ -16,12 +16,12 @@ A simple full-stack todo list project with a Vite-based frontend and Express/Mon
 
 ## Folder Structure
 
-- `client/` - frontend application
+- `frontend/` - frontend application
   - `index.html` - app entry page
   - `src/main.ts` - todo app logic
   - `src/style.css` - app styling
   - `package.json` - frontend dependencies and scripts
-- `server/` - backend API server
+- `backend/` - backend API server
   - `server.js` - Express API and production static serving
   - `models/Todo.js` - Mongoose todo model
   - `config/db.js` - MongoDB connection helper
@@ -40,9 +40,9 @@ A simple full-stack todo list project with a Vite-based frontend and Express/Mon
 2. Install dependencies for both projects:
 
 ```bash
-cd client
+cd frontend
 npm install
-cd ../server
+cd ../backend
 npm install
 ```
 
@@ -66,14 +66,14 @@ MONGO_URI=mongodb://127.0.0.1:27017/todo-app
 ### Start the backend
 
 ```bash
-cd server
+cd backend
 npm run dev
 ```
 
 ### Start the frontend
 
 ```bash
-cd client
+cd frontend
 npm run dev
 ```
 
@@ -84,18 +84,18 @@ Then open the frontend URL shown by Vite, typically `http://localhost:5173`.
 1. Build the frontend:
 
 ```bash
-cd client
+cd frontend
 npm run build
 ```
 
 2. Start the backend in production mode:
 
 ```bash
-cd server
+cd backend
 NODE_ENV=production npm start
 ```
 
-3. The backend serves the built frontend from `client/dist`.
+3. The backend serves the built frontend from `frontend/dist`.
 
 > On Windows PowerShell, use `setx` or a `.env` loader instead of `NODE_ENV=production`.
 
@@ -116,7 +116,7 @@ NODE_ENV=production npm start
 
 ## Deploying the Client to Vercel
 
-1. Sign in to Vercel and import the `client/` folder as a new project.
+1. Sign in to Vercel and import the `frontend/` folder as a new project.
 2. Use the default Vite build settings.
 3. Ensure `Framework Preset` is set to `Vite` and `Build Command` is `npm run build`.
 4. Set the `Output Directory` to `dist` if Vercel does not detect it.
@@ -131,8 +131,8 @@ Then the frontend will call the deployed server URL.
 ## Deploying the Server to Railway
 
 1. Sign in to Railway and create a new project.
-2. Connect the GitHub repository containing the `server/` folder, or deploy from the local repo.
-3. Set the `Root Directory` to `server` if Railway detects the workspace root.
+2. Connect the GitHub repository containing the `backend/` folder, or deploy from the local repo.
+3. Set the `Root Directory` to `backend` if Railway detects the workspace root.
 4. Add environment variables:
 
 - `PORT=5000`
@@ -146,7 +146,6 @@ Railway will expose a public URL like `https://<your-railway-app>.up.railway.app
 
 - Use the Railway URL as `VITE_API_URL` in Vercel.
 - Example in Vercel Environment Variables:
-
   - `VITE_API_URL=https://<your-railway-app>.up.railway.app`
 
 This ensures the frontend talks to the backend in production.
