@@ -114,6 +114,49 @@ NODE_ENV=production npm start
 - Build the frontend before starting the server in production.
 - Some hosts support serving the client and server from the same codebase.
 
+## Deploying the Client to Vercel
+
+1. Sign in to Vercel and import the `client/` folder as a new project.
+2. Use the default Vite build settings.
+3. Ensure `Framework Preset` is set to `Vite` and `Build Command` is `npm run build`.
+4. Set the `Output Directory` to `dist` if Vercel does not detect it.
+5. Deploy.
+
+If you want API requests to go to Railway, configure the environment variable in Vercel:
+
+- `VITE_API_URL=https://<your-railway-app>.up.railway.app`
+
+Then the frontend will call the deployed server URL.
+
+## Deploying the Server to Railway
+
+1. Sign in to Railway and create a new project.
+2. Connect the GitHub repository containing the `server/` folder, or deploy from the local repo.
+3. Set the `Root Directory` to `server` if Railway detects the workspace root.
+4. Add environment variables:
+
+- `PORT=5000`
+- `MONGO_URI=mongodb+srv://<username>:<password>@cluster0.cx3enep.mongodb.net/todoDB?retryWrites=true&w=majority`
+
+5. Deploy the project.
+
+Railway will expose a public URL like `https://<your-railway-app>.up.railway.app`.
+
+## Connecting Vercel and Railway
+
+- Use the Railway URL as `VITE_API_URL` in Vercel.
+- Example in Vercel Environment Variables:
+
+  - `VITE_API_URL=https://<your-railway-app>.up.railway.app`
+
+This ensures the frontend talks to the backend in production.
+
+## Troubleshooting Deployment
+
+- If the client page loads but todos fail, check the browser console for CORS or API URL errors.
+- If Railway fails to connect to MongoDB, verify Atlas network access and credentials.
+- If Vercel fails to build, confirm `package.json` scripts and `vercel.json` config.
+
 ## Troubleshooting
 
 - If the frontend cannot load todos, confirm the backend is running and the API URL is reachable.
