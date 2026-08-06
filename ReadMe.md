@@ -113,6 +113,7 @@ NODE_ENV=production npm start
 - Make sure `MONGO_URI` is configured in the deployment environment.
 - Build the frontend before starting the server in production.
 - Some hosts support serving the client and server from the same codebase.
+- The backend now exposes a health check at `/health` for deployment verification.
 
 ## Deploying the Client to Vercel
 
@@ -137,10 +138,26 @@ Then the frontend will call the deployed server URL.
 
 - `PORT=5000`
 - `MONGO_URI=mongodb+srv://<username>:<password>@cluster0.cx3enep.mongodb.net/todoDB?retryWrites=true&w=majority`
+- `CLIENT_ORIGIN=https://<your-vercel-app>.vercel.app`
 
 5. Deploy the project.
 
 Railway will expose a public URL like `https://<your-railway-app>.up.railway.app`.
+
+## Deploying the Server to Render
+
+1. Create a new Web Service on Render.
+2. Connect this repository and set the root directory to `backend`.
+3. Set the build command to `npm install`.
+4. Set the start command to `node server.js`.
+5. Add the same environment variables as above.
+
+## Quick Deployment Checklist
+
+- Frontend build succeeds with `npm run build`.
+- Backend starts with `npm start`.
+- MongoDB URI is valid and reachable.
+- Vercel frontend uses `VITE_API_URL` pointing to the deployed backend URL.
 
 ## Connecting Vercel and Railway
 
