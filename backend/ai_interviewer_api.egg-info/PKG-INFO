@@ -1,0 +1,20 @@
+Metadata-Version: 2.4
+Name: ai-interviewer-api
+Version: 1.0.0
+Summary: Evidence-first AI interview preparation API
+Requires-Python: >=3.11
+Requires-Dist: fastapi>=0.115
+Requires-Dist: uvicorn[standard]>=0.32
+Requires-Dist: sqlalchemy>=2.0
+Requires-Dist: pydantic>=2.10
+Requires-Dist: pydantic-settings>=2.7
+Requires-Dist: python-multipart>=0.0.20
+Requires-Dist: passlib[bcrypt]>=1.7
+Requires-Dist: python-jose[cryptography]>=3.3
+Requires-Dist: email-validator>=2.2
+Requires-Dist: python-docx>=1.1
+Requires-Dist: PyMuPDF>=1.25
+Requires-Dist: httpx>=0.28
+Provides-Extra: test
+Requires-Dist: pytest>=8.3; extra == "test"
+Requires-Dist: pytest-cov>=6.0; extra == "test"
