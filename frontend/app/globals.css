@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #162018;
+  --cream: #f7f5ed;
+  --moss: #3e6648;
+  --line: #d8d8cf;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--cream);
+  font-family: Arial, Helvetica, sans-serif;
+}
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+.container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+.card { background: white; border: 1px solid var(--line); border-radius: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; border: 0; padding: 13px 18px; font-weight: 700; }
+.btn-primary { color: white; background: var(--moss); }
+.btn-secondary { color: var(--ink); background: white; border: 1px solid var(--line); }
+.field { display: grid; gap: 8px; }
+.field input, .field textarea, .field select { width: 100%; border: 1px solid #cfd2c7; border-radius: 10px; background: white; padding: 12px 14px; }
+.field textarea { min-height: 150px; resize: vertical; }
+.field label { font-size: 14px; font-weight: 700; }
+.error { color: #a13f30; font-size: 14px; }
+.badge { display: inline-flex; border-radius: 999px; background: #edf3e9; color: #35583d; padding: 6px 10px; font-size: 12px; font-weight: 700; }
+.progress { height: 8px; border-radius: 999px; background: #e7e8df; overflow: hidden; }
+.progress > div { height: 100%; background: var(--moss); }
